@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jeffery Lin | Senior Product Project Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:      #f8f8f6;
+  --white:   #ffffff;
+  --panel:   #f2f2ef;
+  --border:  #e4e4e0;
+  --border2: #d4d4ce;
+  --accent:  #2253e8;
+  --red:     #d94030;
+  --text:    #161616;
+  --muted:   #8c8c8c;
+  --soft:    #b0b0a8;
+}
+
+body{
+  font-family:'Epilogue',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:54px;
+  background:rgba(248,248,246,0.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'DM Mono',monospace;
+  font-size:0.78rem;font-weight:500;
+  color:var(--text);cursor:pointer;letter-spacing:0.06em;
+}
+.nav-logo span{color:var(--accent);}
+.nav-mid{
+  position:absolute;left:50%;transform:translateX(-50%);
+  display:flex;gap:2px;
+}
+.nav-mid button{
+  background:none;border:none;cursor:pointer;
+  font-family:'Epilogue',sans-serif;
+  font-size:0.73rem;font-weight:500;
+  color:var(--muted);padding:5px 15px;border-radius:4px;
+  transition:all 0.15s;
+}
+.nav-mid button:hover{color:var(--text);}
+.nav-mid button.active{color:var(--accent);background:rgba(34,83,232,0.07);}
+.nav-email{
+  font-family:'DM Mono',monospace;
+  font-size:0.65rem;color:var(--muted);letter-spacing:0.03em;
+}
+
+/* SECTIONS — all visible, scroll-based */
+.section { min-height: 100vh; }
+#home { background: var(--bg); padding-top: 54px; display: flex; flex-direction: column; }
+.inner { background: var(--white); padding: 76px 0 64px; }
+.iw { max-width: 840px; margin: 0 auto; padding: 0 48px; }
+
+.home-body{
+  flex:1;
+  display:grid;
+  grid-template-columns:1fr 310px 1fr;
+  align-items:center;
+  padding:48px 0 28px;
+}
+
+/* LEFT */
+.hl{
+  padding:0 36px 0 48px;
+  display:flex;flex-direction:column;justify-content:center;
+  min-width:0;
+  animation:up 0.65s ease both;
+}
+.hl-eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:'DM Mono',monospace;
+  font-size:0.6rem;font-weight:500;
+  color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:18px;
+}
+.hl-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent);flex-shrink:0;}
+.hl-name{
+  font-size:2.1rem;font-weight:800;
+  line-height:1.1;margin-bottom:5px;
+  color:var(--text);letter-spacing:-0.02em;
+}
+.hl-sub{
+  font-size:0.9rem;font-weight:400;color:var(--muted);
+  margin-bottom:24px;letter-spacing:-0.01em;
+}
+.hl-kpis{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);overflow:hidden;
+  margin-bottom:24px;
+}
+.kpi{background:var(--white);padding:14px 16px;}
+.kpi-n{
+  font-size:1.55rem;font-weight:800;color:var(--text);
+  line-height:1;margin-bottom:2px;letter-spacing:-0.02em;
+}
+.kpi-n sup{font-size:0.7rem;color:var(--accent);font-weight:700;}
+.kpi-l{font-size:0.6rem;color:var(--muted);letter-spacing:0.07em;text-transform:uppercase;}
+.hl-quote{
+  font-size:0.8rem;line-height:1.8;color:var(--muted);font-style:italic;
+  padding-left:14px;border-left:2px solid var(--border2);
+  margin-bottom:26px;max-width:280px;
+}
+.hl-btns{display:flex;gap:10px;margin-bottom:26px;}
+.btn-fill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--text);color:var(--white);
+  border:none;cursor:pointer;
+  font-family:'Epilogue',sans-serif;font-size:0.72rem;font-weight:600;
+  padding:9px 20px;transition:all 0.15s;letter-spacing:0.04em;
+}
+.btn-fill:hover{background:var(--accent);}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--muted);
+  border:1px solid var(--border2);cursor:pointer;
+  font-family:'Epilogue',sans-serif;font-size:0.72rem;font-weight:500;
+  padding:9px 20px;transition:all 0.15s;letter-spacing:0.04em;
+}
+.btn-ghost:hover{color:var(--text);border-color:var(--text);}
+.hl-social{display:flex;gap:8px;}
+.hl-social a{
+  display:flex;align-items:center;justify-content:center;
+  width:32px;height:32px;
+  border:1px solid var(--border2);
+  color:var(--muted);text-decoration:none;background:var(--white);
+  transition:all 0.15s;
+}
+.hl-social a:hover{border-color:var(--accent);color:var(--accent);}
+
+/* PHOTO */
+.hc{
+  display:flex;align-items:center;justify-content:center;
+  padding:0 10px;
+  animation:fade 0.7s ease 0.2s both;
+}
+.photo-frame{position:relative;width:290px;}
+.photo-frame::before{
+  content:'';position:absolute;top:-6px;left:-6px;
+  width:22px;height:22px;
+  border-top:2px solid var(--accent);border-left:2px solid var(--accent);
+  z-index:2;pointer-events:none;
+}
+.photo-frame::after{
+  content:'';position:absolute;bottom:-6px;right:-6px;
+  width:22px;height:22px;
+  border-bottom:2px solid var(--accent);border-right:2px solid var(--accent);
+  z-index:2;pointer-events:none;
+}
+.photo-box{
+  width:290px;height:385px;overflow:hidden;
+  border:1px solid var(--border);background:var(--panel);cursor:pointer;
+  position:relative;
+}
+.photo-box img{
+  width:100%;height:100%;object-fit:cover;object-position:top center;
+  display:block;transition:transform 0.4s ease;
+}
+.photo-box:hover img{transform:scale(1.03);}
+.photo-box .dz{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;color:var(--soft);
+  font-family:'DM Mono',monospace;font-size:0.62rem;
+  text-align:center;letter-spacing:0.06em;transition:background 0.2s;
+}
+.photo-box .dz:hover{background:var(--border);}
+.photo-box .dz.on{background:rgba(34,83,232,0.04);}
+.photo-name{
+  margin-top:8px;display:flex;align-items:center;justify-content:space-between;
+  padding:7px 10px;background:var(--white);border:1px solid var(--border);
+}
+.pn-l{font-family:'DM Mono',monospace;font-size:0.58rem;color:var(--text);letter-spacing:0.07em;}
+.pn-r{font-family:'DM Mono',monospace;font-size:0.56rem;color:var(--muted);letter-spacing:0.05em;}
+#photoInput{display:none;}
+
+/* RIGHT */
+.hr{
+  padding:0 48px 0 36px;
+  display:flex;flex-direction:column;justify-content:center;
+  min-width:0;
+  animation:fade 0.7s ease 0.3s both;
+}
+.hr-block{margin-bottom:22px;}
+.hr-label{
+  font-family:'DM Mono',monospace;font-size:0.58rem;color:var(--muted);
+  letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.hr-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.sk-list{display:flex;flex-direction:column;gap:8px;}
+.sk-row{display:flex;align-items:center;gap:10px;}
+.sk-name{font-size:0.72rem;color:var(--text);min-width:130px;font-weight:500;}
+.sk-track{flex:1;height:3px;background:var(--border);overflow:hidden;}
+.sk-fill{
+  height:100%;background:linear-gradient(90deg,var(--accent),#7aa0f7);
+  animation:grow 1s ease 0.5s both;transform-origin:left;
+}
+@keyframes grow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+.aw-list{display:flex;flex-direction:column;gap:6px;}
+.aw-row{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:8px 10px;
+  background:var(--white);border:1px solid var(--border);
+  border-left:2px solid var(--red);
+}
+.aw-icon{font-size:0.8rem;flex-shrink:0;margin-top:1px;}
+.aw-title{font-size:0.72rem;font-weight:600;color:var(--text);line-height:1.3;}
+.aw-co{font-size:0.62rem;color:var(--muted);margin-top:1px;}
+
+.ct-row{
+  display:flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--muted);margin-bottom:5px;
+}
+.ct-row a{color:var(--accent);text-decoration:none;}
+.ct-row a:hover{text-decoration:underline;}
+
+/* HOME FOOT */
+.home-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 48px 16px;border-top:1px solid var(--border);
+  font-family:'DM Mono',monospace;font-size:0.58rem;color:var(--muted);letter-spacing:0.05em;
+}
+.hf-live{display:flex;align-items:center;gap:7px;}
+.hf-dot{width:6px;height:6px;background:#22c55e;border-radius:50%;box-shadow:0 0 5px #22c55e;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+/* INNER PAGES */
+.p-eye{font-family:'DM Mono',monospace;font-size:0.58rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;}
+.p-head{font-size:1.9rem;font-weight:800;color:var(--text);margin-bottom:34px;letter-spacing:-0.02em;}
+.p-head span{color:var(--accent);}
+.card{background:var(--panel);border:1px solid var(--border);padding:24px 28px;margin-bottom:14px;}
+.c-label{font-family:'DM Mono',monospace;font-size:0.56rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.c-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.card p{font-size:0.86rem;line-height:1.85;color:#555;}
+.tl-row{display:grid;grid-template-columns:84px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--border);}
+.tl-row:last-child{border-bottom:none;}
+.tl-yr{font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--accent);letter-spacing:0.03em;padding-top:2px;}
+.tl-b{font-size:0.84rem;line-height:1.75;color:#555;}
+.tl-b strong{font-size:0.88rem;color:var(--text);font-weight:700;}
+.tl-b .co{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);margin-bottom:6px;display:block;}
+.badge{display:inline-block;margin-top:8px;margin-right:5px;background:#fff7f6;color:var(--red);border:1px solid #fad4d0;font-size:0.62rem;font-weight:600;padding:2px 9px;letter-spacing:0.03em;font-family:'DM Mono',monospace;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{background:var(--white);border:1px solid var(--border);padding:5px 12px;font-size:0.72rem;color:var(--muted);transition:all 0.15s;}
+.tag:hover{border-color:var(--accent);color:var(--accent);}
+.h-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.h-card{background:var(--panel);border:1px solid var(--border);padding:20px 20px;transition:border-color 0.15s;}
+.h-card:hover{border-color:var(--accent);}
+.h-icon{font-size:1.5rem;margin-bottom:8px;}
+.h-card h3{font-size:0.86rem;font-weight:700;margin-bottom:5px;color:var(--text);}
+.h-card p{font-size:0.77rem;line-height:1.7;color:var(--muted);}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg{margin-bottom:12px;}
+.fg label{display:block;font-family:'DM Mono',monospace;font-size:0.58rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.fg input,.fg textarea{width:100%;background:var(--panel);border:1px solid var(--border);padding:10px 13px;font-family:'Epilogue',sans-serif;font-size:0.84rem;color:var(--text);outline:none;transition:border-color 0.15s;}
+.fg input:focus,.fg textarea:focus{border-color:var(--accent);}
+.fg textarea{height:120px;resize:vertical;}
+.sbtn{background:var(--text);color:var(--white);border:none;cursor:pointer;font-family:'Epilogue',sans-serif;font-size:0.73rem;font-weight:600;padding:10px 26px;letter-spacing:0.04em;transition:background 0.15s;}
+.sbtn:hover{background:var(--accent);}
+.ok{display:none;background:#f0fdf4;border:1px solid #bbf7d0;padding:11px 15px;font-size:0.8rem;color:#166534;margin-top:12px;}
+.ok.on{display:block;}
+footer{text-align:center;padding:18px;font-family:'DM Mono',monospace;font-size:0.58rem;color:var(--muted);border-top:1px solid var(--border);background:var(--white);letter-spacing:0.06em;}
+
+@keyframes up{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+
+@media(max-width:860px){
+  nav{padding:0 20px;}.nav-email{display:none;}
+  .home-body{grid-template-columns:1fr;padding:24px 0 16px;}
+  .hl{padding:0 24px 28px;}.hc{padding:0 24px 28px;justify-content:flex-start;}.hr{padding:0 24px 28px;}
+  .home-foot{padding:10px 24px 14px;}
+  .iw{padding:0 24px;}
+  .h-grid,.f-row{grid-template-columns:1fr;}
+  .hl-name{font-size:1.7rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">JL<span>.</span></span>
+  <div class="nav-mid">
+    <button class="active" onclick="navScrollTo('home',this)">Home</button>
+    <button onclick="navScrollTo('about',this)">About</button>
+    <button onclick="navScrollTo('hobby',this)">Hobby</button>
+    <button onclick="navScrollTo('message',this)">Message</button>
+  </div>
+  <span class="nav-email">jeffery.shlin@gmail.com</span>
+</nav>
+
+<!-- HOME -->
+<section class="section" id="home">
+  <div class="home-body">
+
+    <div class="hl">
+      <div class="hl-eyebrow">Senior Product Project Manager</div>
+      <h1 class="hl-name">Jeffery Lin</h1>
+      <p class="hl-sub">Shih-Hao Lin &nbsp;&middot;&nbsp; XDM Technology</p>
+      <div class="hl-kpis">
+        <div class="kpi"><div class="kpi-n">15<sup>+</sup></div><div class="kpi-l">Years Exp.</div></div>
+        <div class="kpi"><div class="kpi-n">10<sup>+</sup></div><div class="kpi-l">Industries</div></div>
+        <div class="kpi"><div class="kpi-n">4</div><div class="kpi-l">Tier-1 Cos.</div></div>
+        <div class="kpi"><div class="kpi-n">5<sup>x</sup></div><div class="kpi-l">Awards</div></div>
+      </div>
+      <p class="hl-quote">"Losing is an option." &mdash; Bold decisions and honest failures are what drive real growth.</p>
+      <div class="hl-btns">
+        <button class="btn-fill" onclick="navScrollTo('about',null)">View Profile &rarr;</button>
+        <button class="btn-ghost" onclick="navScrollTo('message',null)">Contact</button>
+      </div>
+      <div class="hl-social">
+        <a href="https://www.facebook.com/Carlisle.Lin" target="_blank" rel="noopener noreferrer" title="Facebook"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.instagram.com/shlin_jeffery/" target="_blank" rel="noopener noreferrer" title="Instagram"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://www.linkedin.com/in/shih-hao-lin-b59240b5/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+
+    <div class="hc">
+      <div class="photo-frame">
+        <div class="photo-box"
+             ondragover="handleDragOver(event)"
+             ondragleave="handleDragLeave(event)"
+             ondrop="handleDrop(event)"
+             onclick="document.getElementById('photoInput').click()">
+          <img id="profilePhoto" src="" alt="Jeffery Lin" style="display:none;"/>
+          <div class="dz" id="dropZone">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+            <span>CLICK OR DRAG<br>PHOTO HERE</span>
+            <span style="font-size:0.55rem;color:var(--soft);">JPG / PNG</span>
+          </div>
+        </div>
+        <div class="photo-name">
+          <span class="pn-l">LIN, SHIH-HAO</span>
+          <span class="pn-r">SR. PM · XDM TECH</span>
+        </div>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" onchange="loadPhoto(event)"/>
+    </div>
+
+    <div class="hr">
+      <div class="hr-block">
+        <div class="hr-label">Core Skills</div>
+        <div class="sk-list">
+          <div class="sk-row"><span class="sk-name">Product Design & Strategy</span><div class="sk-track"><div class="sk-fill" style="width:95%"></div></div></div>
+          <div class="sk-row"><span class="sk-name">Project Management</span><div class="sk-track"><div class="sk-fill" style="width:92%"></div></div></div>
+          <div class="sk-row"><span class="sk-name">Pre-Sales / Consult.</span><div class="sk-track"><div class="sk-fill" style="width:88%"></div></div></div>
+          <div class="sk-row"><span class="sk-name">Machine Learning</span><div class="sk-track"><div class="sk-fill" style="width:82%"></div></div></div>
+          <div class="sk-row"><span class="sk-name">Big Data Architecture</span><div class="sk-track"><div class="sk-fill" style="width:90%"></div></div></div>
+        </div>
+      </div>
+      <div class="hr-block">
+        <div class="hr-label">Recognition</div>
+        <div class="aw-list">
+          <div class="aw-row"><span class="aw-icon">&#127942;</span><div><div class="aw-title">2022 MVP Award</div><div class="aw-co">XDM Technology</div></div></div>
+          <div class="aw-row"><span class="aw-icon">&#127942;</span><div><div class="aw-title">2024 Best Relief Performance</div><div class="aw-co">XDM Technology</div></div></div>
+          <div class="aw-row"><span class="aw-icon">&#127942;</span><div><div class="aw-title">2017 Project Excellence</div><div class="aw-co">UMC</div></div></div>
+          <div class="aw-row"><span class="aw-icon">&#127942;</span><div><div class="aw-title">2013 Excellent Quality Team</div><div class="aw-co">MXIC</div></div></div>
+        </div>
+      </div>
+      <div class="hr-block">
+        <div class="hr-label">Contact</div>
+        <div class="ct-row"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a id="ctEmail" href="#" onclick="this.href='mai'+'lto:'+'jeffery.shlin'+'@'+'gmail.com'" style="color:var(--accent);">jeffery.shlin&#64;gmail&#46;com</a></div>
+        <div class="ct-row"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Taiwan &nbsp;&middot;&nbsp; Open to Global Opportunities</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="home-foot">
+    <div class="hf-live"><div class="hf-dot"></div><span>AVAILABLE FOR NEW OPPORTUNITIES</span></div>
+    <span>TSMC &rarr; MXIC &rarr; UMC &rarr; XDM TECHNOLOGY</span>
+    <span>&copy; 2025 JEFFERY LIN</span>
+  </div><!-- home-foot -->
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="inner">
+    <div class="iw">
+      <div class="p-eye">My Story</div>
+      <h2 class="p-head">About <span>Me</span></h2>
+      <div class="card">
+        <div class="c-label">Profile</div>
+        <p>Strategic Senior Product Project Manager with 15+ years of cross-functional expertise in the semiconductor industry. Specializes in translating complex data into actionable product strategies, from TSMC's operations and UMC's big data analytics to leading EDA/EHM solutions at XDM Technology.<br><br>Awarded the <strong style="color:#161616;">2022 MVP</strong> and multiple corporate excellence awards. I live by: <em>"Losing is an option."</em></p>
+      </div>
+      <div class="card">
+        <div class="c-label">Career Experience</div>
+        <div class="tl-row">
+          <span class="tl-yr">2017&ndash;Now</span>
+          <div class="tl-b"><strong>Senior Product Project Manager</strong><span class="co">XDM Technology &nbsp;/&nbsp; Pre-Sales · PM · Project Manager</span>Lead end-to-end lifecycles for EDA, EHM, SPC solutions across 10+ industries. Design Big Data architectures. Key accounts: Kinsus, JHICC, Silan.<br><span class="badge">&#127942; 2022 MVP</span><span class="badge">&#127942; 2024 Best Relief</span></div>
+        </div>
+        <div class="tl-row">
+          <span class="tl-yr">2014&ndash;2017</span>
+          <div class="tl-b"><strong>Data Analysis Manager</strong><span class="co">UMC</span>Built Big Data Center EDA system with 2&ndash;5 year roadmaps. Applied ML and statistics for fab insights.<br><span class="badge">&#127942; 2017 Project Excellence</span><span class="badge">Outstanding Appraisal &times;2</span></div>
+        </div>
+        <div class="tl-row">
+          <span class="tl-yr">2012&ndash;2014</span>
+          <div class="tl-b"><strong>Data Scientist</strong><span class="co">MXIC</span>Improved yield via data analysis. Defined requirements for EDA systems.<br><span class="badge">&#127942; 2013 Excellent Quality</span><span class="badge">&#127942; 2014 Cost Down</span></div>
+        </div>
+        <div class="tl-row">
+          <span class="tl-yr">2010&ndash;2012</span>
+          <div class="tl-b"><strong>Operations Manager</strong><span class="co">TSMC</span>Managed metrology capacity and move-to-target metrics. Coordinated PE/EE teams.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="c-label">Education</div>
+        <div class="tl-row" style="border:none;padding:0;">
+          <span class="tl-yr">NCKU</span>
+          <div class="tl-b"><strong>B.S. Statistics</strong><span class="co">National Cheng Kung University &nbsp;/&nbsp; GPA 3.6 / 4.0</span>Specialized in data mining, reliability analysis, and statistical methodologies in industrial contexts.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="c-label">Core Expertise</div>
+        <div class="tags">
+          <span class="tag">Product Design &amp; Strategy (EDA, Client/Web)</span>
+          <span class="tag">Project Management</span>
+          <span class="tag">Pre-Sales Consulting</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Big Data Architecture</span>
+          <span class="tag">Yield Enhancement</span>
+          <span class="tag">Cross-functional Leadership</span>
+          <span class="tag">Crisis Management</span>
+          <span class="tag">Strategic Roadmapping</span>
+          <span class="tag">Stakeholder Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>© 2025 JEFFERY LIN &nbsp;·&nbsp; ALL RIGHTS RESERVED</footer>
+</section>
+
+<!-- HOBBY -->
+<section class="section" id="hobby">
+  <div class="inner">
+    <div class="iw">
+      <div class="p-eye">Outside of Work</div>
+      <h2 class="p-head">My <span>Hobbies</span></h2>
+      <div class="h-grid">
+        <div class="h-card"><div class="h-icon">&#127932;</div><h3>Play Music</h3><p>Music is how I reset and reconnect — rhythm and creativity go hand in hand.</p></div>
+        <div class="h-card"><div class="h-icon">&#127916;</div><h3>Movie</h3><p>A great film tells the story no spreadsheet can — I study narrative as much as plot.</p></div>
+        <div class="h-card"><div class="h-icon">&#128736;</div><h3>Create Something</h3><p>Whether it's a prototype, a design, or a fix — I love making things from scratch.</p></div>
+        <div class="h-card"><div class="h-icon">&#127944;</div><h3>Basketball</h3><p>Teamwork, strategy, quick decisions under pressure — same as product management.</p></div>
+      </div>
+    </div>
+  </div>
+  <footer>© 2025 JEFFERY LIN &nbsp;·&nbsp; ALL RIGHTS RESERVED</footer>
+</section>
+
+<!-- MESSAGE -->
+<section class="section" id="message">
+  <div class="inner">
+    <div class="iw">
+      <div class="p-eye">Get in Touch</div>
+      <h2 class="p-head">Say <span>Hello</span></h2>
+      <div class="f-row">
+        <div class="fg"><label>Your Name</label><input type="text" id="msgName" placeholder="Jane Doe"/></div>
+        <div class="fg"><label>Email Address</label><input type="email" id="msgEmail" placeholder="jane@email.com"/></div>
+      </div>
+      <div class="fg"><label>Message</label><textarea id="msgBody" placeholder="Hi Jeffery, I'd love to connect about..."></textarea></div>
+      <button class="sbtn" onclick="sendMessage()">Send Message &rarr;</button>
+      <div class="ok" id="msgSuccess">&#10003; &nbsp;Message sent — I'll get back to you soon.</div>
+    </div>
+  </div>
+  <footer>© 2025 JEFFERY LIN &nbsp;·&nbsp; ALL RIGHTS RESERVED</footer>
+</section>
+
+<script>
+(function(){
+  // Scroll to section (overrides built-in scrollTo safely)
+  function navScrollTo(id, btn) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 54;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+  window.navScrollTo = navScrollTo;
+
+  // Highlight active nav button on scroll
+  var sections = ['home','about','hobby','message'];
+  var btns = document.querySelectorAll('.nav-mid button');
+  function setActive(id) {
+    btns.forEach(function(b, i) {
+      b.classList.toggle('active', sections[i] === id);
+    });
+  }
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) setActive(entry.target.id);
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+
+  // Photo upload
+  var KEY = 'jeffery_photo_v5';
+  function applyPhoto(url) {
+    var img = document.getElementById('profilePhoto');
+    var dz  = document.getElementById('dropZone');
+    if (!img || !dz) return;
+    img.src = url; img.style.display = 'block'; dz.style.display = 'none';
+    try { localStorage.setItem(KEY, url); } catch(e) {}
+  }
+  function loadPhoto(e) {
+    var f = e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function(ev) { applyPhoto(ev.target.result); };
+    r.readAsDataURL(f);
+  }
+  window.loadPhoto = loadPhoto;
+  function handleDragOver(e) { e.preventDefault(); var d=document.getElementById('dropZone'); if(d)d.classList.add('on'); }
+  function handleDragLeave(e) { var d=document.getElementById('dropZone'); if(d)d.classList.remove('on'); }
+  function handleDrop(e) {
+    e.preventDefault(); var d=document.getElementById('dropZone'); if(d)d.classList.remove('on');
+    var f=e.dataTransfer.files[0]; if(!f||!f.type.match(/^image\//)) return;
+    var r=new FileReader(); r.onload=function(ev){applyPhoto(ev.target.result);}; r.readAsDataURL(f);
+  }
+  window.handleDragOver  = handleDragOver;
+  window.handleDragLeave = handleDragLeave;
+  window.handleDrop      = handleDrop;
+  window.addEventListener('load', function() {
+    try { var s=localStorage.getItem(KEY); if(s) applyPhoto(s); } catch(e) {}
+  });
+
+  // Contact form
+  function sendMessage() {
+    var n  = document.getElementById('msgName').value.trim();
+    var em = document.getElementById('msgEmail').value.trim();
+    var b  = document.getElementById('msgBody').value.trim();
+    if (!n||!em||!b) { alert('Please fill in all fields.'); return; }
+    document.getElementById('msgSuccess').classList.add('on');
+    document.getElementById('msgName').value  = '';
+    document.getElementById('msgEmail').value = '';
+    document.getElementById('msgBody').value  = '';
+  }
+  window.sendMessage = sendMessage;
+})();
+</script>
+</body>
+</html>
